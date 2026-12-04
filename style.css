@@ -216,19 +216,26 @@ ul { list-style: none; }
   transition: all .25s;
 }
 .filters label:hover { border-color: var(--pink); }
-#f-all:checked ~ .filters label[for="f-all"],
 #f-nike:checked ~ .filters label[for="f-nike"],
-#f-adidas:checked ~ .filters label[for="f-adidas"],
-#f-puma:checked ~ .filters label[for="f-puma"],
 #f-nb:checked ~ .filters label[for="f-nb"],
+#f-adidas:checked ~ .filters label[for="f-adidas"],
+#f-jordan:checked ~ .filters label[for="f-jordan"],
+#f-puma:checked ~ .filters label[for="f-puma"],
+#f-vans:checked ~ .filters label[for="f-vans"],
 #f-lv:checked ~ .filters label[for="f-lv"],
-#f-straye:checked ~ .filters label[for="f-straye"] { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 20px var(--pink-soft); }
+#f-logan:checked ~ .filters label[for="f-logan"],
+#f-dc:checked ~ .filters label[for="f-dc"],
+#f-reebok:checked ~ .filters label[for="f-reebok"] { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 20px var(--pink-soft); }
 #f-nike:checked ~ .grid .card:not(.nike),
-#f-adidas:checked ~ .grid .card:not(.adidas),
-#f-puma:checked ~ .grid .card:not(.puma),
 #f-nb:checked ~ .grid .card:not(.nb),
+#f-adidas:checked ~ .grid .card:not(.adidas),
+#f-jordan:checked ~ .grid .card:not(.jordan),
+#f-puma:checked ~ .grid .card:not(.puma),
+#f-vans:checked ~ .grid .card:not(.vans),
 #f-lv:checked ~ .grid .card:not(.lv),
-#f-straye:checked ~ .grid .card:not(.straye) { display: none; }
+#f-logan:checked ~ .grid .card:not(.logan),
+#f-dc:checked ~ .grid .card:not(.dc),
+#f-reebok:checked ~ .grid .card:not(.reebok) { display: none; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.6rem; }
 
@@ -293,13 +300,13 @@ ul { list-style: none; }
 
 /* ---------- Marcas ---------- */
 .brands { background: var(--bg-2); padding: 90px 0; border-block: 1px solid var(--line); }
-.brands__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 2.2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.brands__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); margin-top: 2.2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .brand {
   display: grid; place-items: center; text-align: center;
   padding: 3rem 1rem;
   background: var(--bg-2);
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
   letter-spacing: -.01em;
   text-transform: uppercase;
   color: #fff;
@@ -642,3 +649,106 @@ body:has(.modal:target) { overflow: hidden; }
 .modal:has(.rz35:checked) .size[for$="-35"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .modal:has(.rz36:checked) .size[for$="-36"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .modal:has(.rz37:checked) .size[for$="-37"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+/* ---------- Catálogo por marcas (fotos nuevas) ---------- */
+#catalogo .card__media { aspect-ratio: 3/4; }
+#catalogo .card__body { gap: .35rem; }
+#catalogo .card__price { margin: .1rem 0 .6rem; }
+.modal--p .pics { aspect-ratio: 3/4; }
+.modal--p .modal__gallery { justify-content: center; }
+@media (max-width: 760px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: .5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters label { flex: none; }
+  .modal--p .pics { aspect-ratio: 1; max-height: 42svh; }
+  .modal--p .pic { object-position: center 40%; }
+}
+@media (max-width: 900px) and (min-width: 561px) { .brands__grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================
+   CATÁLOGO ESTILO "BARRA DE MARCAS + FOTOS GRANDES"
+   ========================================================== */
+body { overflow-x: clip; }
+
+/* Barra de marcas fija debajo del menú */
+#catalogo .filters {
+  position: sticky; top: 68px; z-index: 30;
+  justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto;
+  gap: .2rem; margin: 0 0 2rem; padding: .7rem .6rem;
+  background: rgba(10, 10, 12, .92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-block: 1px solid var(--line);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+#catalogo .filters::-webkit-scrollbar { display: none; }
+#catalogo .filters label {
+  flex: none; border: 0; border-radius: 10px; background: transparent;
+  padding: .65rem 1rem; font-size: .95rem; letter-spacing: .03em;
+}
+#catalogo .filters label:hover { background: rgba(255, 255, 255, .07); }
+
+/* Título de la marca con línea */
+.brand-title { display: none; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: -.01em; padding-bottom: .7rem; border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+
+#f-nike:checked ~ .brand-titles .bt-nike,
+#f-nb:checked ~ .brand-titles .bt-nb,
+#f-adidas:checked ~ .brand-titles .bt-adidas,
+#f-jordan:checked ~ .brand-titles .bt-jordan,
+#f-puma:checked ~ .brand-titles .bt-puma,
+#f-vans:checked ~ .brand-titles .bt-vans,
+#f-lv:checked ~ .brand-titles .bt-lv,
+#f-logan:checked ~ .brand-titles .bt-logan,
+#f-dc:checked ~ .brand-titles .bt-dc,
+#f-reebok:checked ~ .brand-titles .bt-reebok { display: block; }
+
+/* Tarjetas: solo foto y precio */
+#catalogo .grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2rem 1.4rem; }
+#catalogo .card { background: transparent; border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
+#catalogo .card::before { display: none; }
+#catalogo .card:hover { transform: none; box-shadow: none; }
+#catalogo .card__media { border-radius: 14px; aspect-ratio: 3/4; }
+#catalogo .card:hover .card__media { box-shadow: 0 16px 40px rgba(0, 0, 0, .6), 0 0 0 2px var(--pink); }
+#catalogo .card__media { transition: box-shadow .3s; }
+#catalogo .card__body { padding: .8rem 0 0; }
+#catalogo .card__price { font-size: 1.7rem; margin: 0; }
+.modal--p .modal__title { text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  #catalogo .grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem .8rem; }
+  #catalogo .card__price { font-size: 1.25rem; }
+  #catalogo .filters label { font-size: .82rem; padding: .55rem .8rem; }
+}
+
+/* ==========================================================
+   SECCIÓN MUJER (mismo estilo que el catálogo de hombres)
+   ========================================================== */
+#mujer .filters {
+  position: sticky; top: 68px; z-index: 30;
+  justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto;
+  gap: .2rem; margin: 0 0 2rem; padding: .7rem .6rem;
+  background: rgba(10, 10, 12, .92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-block: 1px solid var(--line);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+#mujer .filters::-webkit-scrollbar { display: none; }
+#mujer .filters label { flex: none; border: 0; border-radius: 10px; background: transparent; padding: .65rem 1rem; font-size: .95rem; letter-spacing: .03em; }
+#mujer .filters label:hover { background: rgba(255, 255, 255, .07); }
+#fw-nike:checked ~ .brand-titles .bw-nike,
+#fw-nb:checked ~ .brand-titles .bw-nb,
+#fw-adidas:checked ~ .brand-titles .bw-adidas,
+#fw-puma:checked ~ .brand-titles .bw-puma { display: block; }
+
+#mujer .grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2rem 1.4rem; }
+#mujer .card { background: transparent; border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
+#mujer .card::before { display: none; }
+#mujer .card:hover { transform: none; box-shadow: none; }
+#mujer .card__media { border-radius: 14px; aspect-ratio: 3/4; transition: box-shadow .3s; }
+#mujer .card:hover .card__media { box-shadow: 0 16px 40px rgba(0, 0, 0, .6), 0 0 0 2px var(--pink); }
+#mujer .card__body { padding: .8rem 0 0; }
+#mujer .card__price { font-size: 1.7rem; margin: 0; }
+@media (max-width: 760px) {
+  #mujer .grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem .8rem; }
+  #mujer .card__price { font-size: 1.25rem; }
+  #mujer .filters label { font-size: .82rem; padding: .55rem .8rem; }
+}
