@@ -752,3 +752,47 @@ body { overflow-x: clip; }
   #mujer .card__price { font-size: 1.25rem; }
   #mujer .filters label { font-size: .82rem; padding: .55rem .8rem; }
 }
+
+/* ---------- Marcas extra en mujer ---------- */
+#fw-jordan:checked ~ .filters label[for="fw-jordan"],
+#fw-vans:checked ~ .filters label[for="fw-vans"],
+#fw-lv:checked ~ .filters label[for="fw-lv"],
+#fw-logan:checked ~ .filters label[for="fw-logan"],
+#fw-dc:checked ~ .filters label[for="fw-dc"] { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 20px var(--pink-soft); }
+#fw-jordan:checked ~ .grid .card:not(.jordan),
+#fw-vans:checked ~ .grid .card:not(.vans),
+#fw-lv:checked ~ .grid .card:not(.lv),
+#fw-logan:checked ~ .grid .card:not(.logan),
+#fw-dc:checked ~ .grid .card:not(.dc) { display: none; }
+#fw-jordan:checked ~ .brand-titles .bw-jordan,
+#fw-vans:checked ~ .brand-titles .bw-vans,
+#fw-lv:checked ~ .brand-titles .bw-lv,
+#fw-logan:checked ~ .brand-titles .bw-logan,
+#fw-dc:checked ~ .brand-titles .bw-dc { display: block; }
+
+/* ==========================================================
+   ELEGIR HOMBRE / MUJER AL INICIO (solo CSS con :target)
+   Los catálogos aparecen únicamente al elegir uno.
+   ========================================================== */
+#catalogo, #mujer { display: none; }
+main:has(#catalogo:target, [id^="card-"]:not([id^="card-w-"]):target, [id^="m-"]:not([id^="m-w-"]):target) #catalogo { display: block; }
+main:has(#mujer:target, [id^="card-w-"]:target, [id^="m-w-"]:target) #mujer { display: block; }
+
+.choose { padding: 90px 0 30px; }
+.choose__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.2rem; }
+.choose__card {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: .3rem;
+  min-height: clamp(260px, 38vw, 430px); padding: 1.8rem; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(to top, rgba(10, 10, 12, .92) 8%, rgba(10, 10, 12, .1) 65%), var(--bg) center/cover no-repeat;
+  border: 1px solid var(--line);
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s, border-color .4s;
+}
+.choose__card:hover { transform: translateY(-8px); border-color: var(--pink); box-shadow: 0 24px 50px rgba(0, 0, 0, .6), 0 0 40px var(--pink-soft); }
+.choose__name { font-family: var(--font-display); font-size: clamp(2.2rem, 6vw, 4.2rem); text-transform: uppercase; letter-spacing: -.02em; line-height: 1; }
+.choose__sub { color: var(--pink); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 560px) {
+  .choose { padding-top: 70px; }
+  .choose__grid { gap: .7rem; }
+  .choose__card { min-height: 230px; padding: 1rem; border-radius: 16px; }
+  .choose__sub { font-size: .66rem; letter-spacing: .04em; }
+}
